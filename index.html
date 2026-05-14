@@ -52,7 +52,7 @@
   }
   .nav-logo span { color: var(--accent-gold); }
   .nav-links {
-    display: flex; gap: 2rem; list-style: none;
+    display: flex; gap: 2rem; list-style: none; align-items: center;
   }
   .nav-links a {
     font-size: 0.875rem;
@@ -71,6 +71,33 @@
     font-weight: 500 !important;
   }
   .nav-cta:hover { background: var(--accent); color: #fff !important; }
+  .lang-switcher {
+    display: flex; gap: 0.35rem; align-items: center;
+    margin-left: 1.25rem;
+    border-left: 1px solid var(--border);
+    padding-left: 1.25rem;
+  }
+  .lang-btn {
+    display: flex; align-items: center; gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(17,17,16,0.18);
+    background: none;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .lang-btn:hover { background: rgba(17,17,16,0.06); color: var(--dark); border-color: rgba(17,17,16,0.3); }
+  .lang-btn.active {
+    background: var(--dark);
+    color: var(--cream);
+    border-color: var(--dark);
+  }
+  .lang-btn .flag { font-size: 1rem; line-height: 1; }
 
   /* ── HERO ── */
   .hero {
@@ -570,10 +597,14 @@
     <img src="https://irp.cdn-website.com/e91567c1/DESKTOP/png/956.png" alt="Grupo Happy Dental" style="height:44px; width:auto; display:block;">
   </a>
   <ul class="nav-links">
-    <li><a href="#inicio">Inicio</a></li>
-    <li><a href="#servicios">Servicios</a></li>
-    <li><a href="#nosotros">Nosotros</a></li>
-    <li><a href="#contacto" class="nav-cta">Agendar cita</a></li>
+    <li><a href="#inicio" data-i18n="nav_home">Inicio</a></li>
+    <li><a href="#servicios" data-i18n="nav_services">Servicios</a></li>
+    <li><a href="#nosotros" data-i18n="nav_about">Nosotros</a></li>
+    <li><a href="#contacto" class="nav-cta" data-i18n="nav_cta">Agendar cita</a></li>
+    <li style="display:flex;align-items:center;gap:0.35rem;padding-left:1.25rem;border-left:1px solid var(--border);">
+      <button class="lang-btn active" id="btn-es" onclick="setLang('es')" title="Español"><span class="flag">🇲🇽</span> ES</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')" title="English"><span class="flag">🇺🇸</span> US</button>
+    </li>
   </ul>
 </nav>
 
@@ -584,19 +615,19 @@
 
   <div class="hero-content">
     <div class="hero-content-left">
-      <div class="hero-badge reveal">Mexicali, Baja California</div>
-      <h1 class="hero-title reveal reveal-delay-1">
+      <div class="hero-badge reveal" data-i18n="hero_badge">Mexicali, Baja California</div>
+      <h1 class="hero-title reveal reveal-delay-1" data-i18n="hero_title">
         Dentistas<br>
         especializados<br>
         en <em>sonrisas</em>
       </h1>
       <div class="hero-actions reveal reveal-delay-2">
-        <a href="#contacto" class="btn-primary">Programa una cita</a>
-        <a href="#servicios" class="btn-ghost">Ver servicios →</a>
+        <a href="#contacto" class="btn-primary" data-i18n="hero_cta1">Programa una cita</a>
+        <a href="#servicios" class="btn-ghost" data-i18n="hero_cta2">Ver servicios →</a>
       </div>
     </div>
     <div class="hero-content-right reveal reveal-delay-1">
-      <p class="hero-desc">
+      <p class="hero-desc" data-i18n="hero_desc">
         Certificados por el Consejo Dental Mexicano. Materiales de excelente calidad,
         tecnología de vanguardia y créditos para que nunca dejes de sonreír.
       </p>
@@ -611,15 +642,15 @@
       <div class="hero-meta reveal reveal-delay-2">
         <div class="hero-meta-item">
           <strong>20+</strong>
-          <span>Años de experiencia</span>
+          <span data-i18n="meta_exp">Años de experiencia</span>
         </div>
         <div class="hero-meta-item">
           <strong>CDM</strong>
-          <span>Certificación Dental</span>
+          <span data-i18n="meta_cert">Certificación Dental</span>
         </div>
         <div class="hero-meta-item">
           <strong>3</strong>
-          <span>Líneas de atención</span>
+          <span data-i18n="meta_lines">Líneas de atención</span>
         </div>
       </div>
     </div>
@@ -659,53 +690,51 @@
 <section id="nosotros" style="background: white;">
   <div class="about">
     <div class="about-left">
-      <div class="section-label reveal">Sobre nosotros</div>
-      <h2 class="section-title reveal reveal-delay-1">
+      <div class="section-label reveal" data-i18n="about_label">Sobre nosotros</div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="about_title">
         Creamos sonrisas<br>con propósito
       </h2>
-      <p class="about-text reveal reveal-delay-2">
+      <p class="about-text reveal reveal-delay-2" data-i18n="about_p1">
         Somos dentistas especializados con la misión de que vuelvas a sonreír con alegría y confianza.
         Utilizamos materiales de excelente calidad y equipos tecnológicos de vanguardia para cada tratamiento.
       </p>
-      <p class="about-text reveal reveal-delay-2" style="margin-top:0.75rem;">
+      <p class="about-text reveal reveal-delay-2" style="margin-top:0.75rem;" data-i18n="about_p2">
         Contamos con gran experiencia en la colocación de puentes, coronas, frenos y resinas,
         así como en el tratamiento de encías inflamadas, extracciones y más. Ofrecemos créditos
         para que ningún paciente se quede sin su tratamiento.
       </p>
       <div class="about-cert reveal reveal-delay-3">
         <div class="cert-icon">
-          <svg viewBox="0 0 24 24">
-            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
         <div>
-          <div class="cert-title">Certificación Consejo Dental Mexicano</div>
-          <div class="cert-desc">Avalados por el organismo nacional más exigente de la odontología mexicana. Tu seguridad y salud son nuestra prioridad.</div>
+          <div class="cert-title" data-i18n="cert_title">Certificación Consejo Dental Mexicano</div>
+          <div class="cert-desc" data-i18n="cert_desc">Avalados por el organismo nacional más exigente de la odontología mexicana. Tu seguridad y salud son nuestra prioridad.</div>
         </div>
       </div>
     </div>
     <div class="about-visual reveal reveal-delay-1">
-      <div class="about-big-quote">
+      <div class="about-big-quote" data-i18n="about_quote">
         "Vuelve a<br>sonreír con<br><em>confianza."</em>
       </div>
       <div class="about-doctor-card">
         <div class="doctor-name">C.D. Genaro Uríbe García</div>
-        <div class="doctor-title">Director Clínico · Especialista en Ortodoncia</div>
+        <div class="doctor-title" data-i18n="doctor_title">Director Clínico · Especialista en Ortodoncia</div>
         <div class="doctor-creds">
           <div class="cred-item">
-            <div class="cred-label">Cédula Profesional</div>
+            <div class="cred-label" data-i18n="cred_lic">Cédula Profesional</div>
             <div class="cred-value">2429421</div>
           </div>
           <div class="cred-item">
-            <div class="cred-label">Cédula Especialidad</div>
+            <div class="cred-label" data-i18n="cred_spec">Cédula Especialidad</div>
             <div class="cred-value">5771432</div>
           </div>
           <div class="cred-item">
-            <div class="cred-label">Universidad</div>
+            <div class="cred-label" data-i18n="cred_uni">Universidad</div>
             <div class="cred-value">UABC</div>
           </div>
           <div class="cred-item">
-            <div class="cred-label">Posgrado</div>
+            <div class="cred-label" data-i18n="cred_grad">Posgrado</div>
             <div class="cred-value">CEIO Ortodoncia</div>
           </div>
         </div>
@@ -718,66 +747,48 @@
 <section class="services-section" id="servicios">
   <div class="services-header">
     <div>
-      <div class="section-label reveal">Tratamientos</div>
-      <h2 class="section-title reveal reveal-delay-1">Lo que hacemos<br>por ti</h2>
-      <p class="section-sub reveal reveal-delay-2">Especialistas certificados para cada área de tu salud bucal.</p>
+      <div class="section-label reveal" data-i18n="srv_label">Tratamientos</div>
+      <h2 class="section-title reveal reveal-delay-1" data-i18n="srv_title">Lo que hacemos<br>por ti</h2>
+      <p class="section-sub reveal reveal-delay-2" data-i18n="srv_sub">Especialistas certificados para cada área de tu salud bucal.</p>
     </div>
-    <a href="#contacto" class="btn-primary reveal reveal-delay-2" style="white-space:nowrap;">Consultar precio</a>
+    <a href="#contacto" class="btn-primary reveal reveal-delay-2" style="white-space:nowrap;" data-i18n="srv_cta">Consultar precio</a>
   </div>
   <div class="services-grid reveal">
-    <!-- 1 -->
     <div class="service-card">
       <div class="service-num">01</div>
-      <div class="service-icon-ring">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
-      </div>
-      <div class="service-name">Ortodoncia y Brackets</div>
-      <div class="service-desc">Corrección de la posición dental con brackets metálicos, estéticos o transparentes. Transformamos tu mordida y tu sonrisa.</div>
+      <div class="service-icon-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg></div>
+      <div class="service-name" data-i18n="s1_name">Ortodoncia y Brackets</div>
+      <div class="service-desc" data-i18n="s1_desc">Corrección de la posición dental con brackets metálicos, estéticos o transparentes. Transformamos tu mordida y tu sonrisa.</div>
     </div>
-    <!-- 2 -->
     <div class="service-card">
       <div class="service-num">02</div>
-      <div class="service-icon-ring">
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      </div>
-      <div class="service-name">Coronas y Puentes</div>
-      <div class="service-desc">Restauraciones fijas de alta resistencia para recuperar la función y estética de piezas dañadas o perdidas.</div>
+      <div class="service-icon-ring"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <div class="service-name" data-i18n="s2_name">Coronas y Puentes</div>
+      <div class="service-desc" data-i18n="s2_desc">Restauraciones fijas de alta resistencia para recuperar la función y estética de piezas dañadas o perdidas.</div>
     </div>
-    <!-- 3 -->
     <div class="service-card">
       <div class="service-num">03</div>
-      <div class="service-icon-ring">
-        <svg viewBox="0 0 24 24"><path d="M4.5 12.5l3 3 8-8"/><circle cx="12" cy="12" r="9"/></svg>
-      </div>
-      <div class="service-name">Periodoncia</div>
-      <div class="service-desc">Diagnóstico y tratamiento de encías inflamadas, sangrado y enfermedad periodontal. Protegemos la base de tus dientes.</div>
+      <div class="service-icon-ring"><svg viewBox="0 0 24 24"><path d="M4.5 12.5l3 3 8-8"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <div class="service-name" data-i18n="s3_name">Periodoncia</div>
+      <div class="service-desc" data-i18n="s3_desc">Diagnóstico y tratamiento de encías inflamadas, sangrado y enfermedad periodontal. Protegemos la base de tus dientes.</div>
     </div>
-    <!-- 4 -->
     <div class="service-card">
       <div class="service-num">04</div>
-      <div class="service-icon-ring">
-        <svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-      </div>
-      <div class="service-name">Blanqueamiento</div>
-      <div class="service-desc">Tratamientos para recuperar el blanco natural de tus dientes con resultados visibles desde la primera sesión.</div>
+      <div class="service-icon-ring"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+      <div class="service-name" data-i18n="s4_name">Blanqueamiento</div>
+      <div class="service-desc" data-i18n="s4_desc">Tratamientos para recuperar el blanco natural de tus dientes con resultados visibles desde la primera sesión.</div>
     </div>
-    <!-- 5 -->
     <div class="service-card">
       <div class="service-num">05</div>
-      <div class="service-icon-ring">
-        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <div class="service-name">Resinas y Amalgamas</div>
-      <div class="service-desc">Restauraciones estéticas con resina compuesta del color del diente. Reparamos caries y fracturas con precisión.</div>
+      <div class="service-icon-ring"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="service-name" data-i18n="s5_name">Resinas y Amalgamas</div>
+      <div class="service-desc" data-i18n="s5_desc">Restauraciones estéticas con resina compuesta del color del diente. Reparamos caries y fracturas con precisión.</div>
     </div>
-    <!-- 6 -->
     <div class="service-card">
       <div class="service-num">06</div>
-      <div class="service-icon-ring">
-        <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg>
-      </div>
-      <div class="service-name">Extracciones y Endodoncia</div>
-      <div class="service-desc">Extracciones simples y complejas, matar nervio (tratamiento de conductos). Procedimientos seguros y sin dolor.</div>
+      <div class="service-icon-ring"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5"/></svg></div>
+      <div class="service-name" data-i18n="s6_name">Extracciones y Endodoncia</div>
+      <div class="service-desc" data-i18n="s6_desc">Extracciones simples y complejas, matar nervio (tratamiento de conductos). Procedimientos seguros y sin dolor.</div>
     </div>
   </div>
 </section>
@@ -785,29 +796,29 @@
 <!-- PROCESS -->
 <section id="proceso" style="background: var(--cream);">
   <div class="process-header">
-    <div class="section-label reveal">Cómo trabajamos</div>
-    <h2 class="section-title reveal reveal-delay-1">Tu experiencia,<br>paso a paso</h2>
+    <div class="section-label reveal" data-i18n="proc_label">Cómo trabajamos</div>
+    <h2 class="section-title reveal reveal-delay-1" data-i18n="proc_title">Tu experiencia,<br>paso a paso</h2>
   </div>
   <div class="process-steps reveal">
     <div class="step">
       <div class="step-num">01</div>
-      <div class="step-title">Primer contacto</div>
-      <div class="step-desc">Llámanos o escríbenos. Te orientamos sobre el tratamiento que necesitas y agendamos tu visita.</div>
+      <div class="step-title" data-i18n="p1_title">Primer contacto</div>
+      <div class="step-desc" data-i18n="p1_desc">Llámanos o escríbenos. Te orientamos sobre el tratamiento que necesitas y agendamos tu visita.</div>
     </div>
     <div class="step">
       <div class="step-num">02</div>
-      <div class="step-title">Diagnóstico</div>
-      <div class="step-desc">Evaluación completa con el especialista. Radiografías y plan de tratamiento personalizado.</div>
+      <div class="step-title" data-i18n="p2_title">Diagnóstico</div>
+      <div class="step-desc" data-i18n="p2_desc">Evaluación completa con el especialista. Radiografías y plan de tratamiento personalizado.</div>
     </div>
     <div class="step">
       <div class="step-num">03</div>
-      <div class="step-title">Tratamiento</div>
-      <div class="step-desc">Procedimiento con materiales de primera calidad y equipos de vanguardia. Siempre con tu comodidad como prioridad.</div>
+      <div class="step-title" data-i18n="p3_title">Tratamiento</div>
+      <div class="step-desc" data-i18n="p3_desc">Procedimiento con materiales de primera calidad y equipos de vanguardia. Siempre con tu comodidad como prioridad.</div>
     </div>
     <div class="step">
       <div class="step-num">04</div>
-      <div class="step-title">Seguimiento</div>
-      <div class="step-desc">Te acompañamos en cada etapa del proceso. Revisiones y ajustes para garantizar los mejores resultados.</div>
+      <div class="step-title" data-i18n="p4_title">Seguimiento</div>
+      <div class="step-desc" data-i18n="p4_desc">Te acompañamos en cada etapa del proceso. Revisiones y ajustes para garantizar los mejores resultados.</div>
     </div>
   </div>
 </section>
@@ -815,17 +826,17 @@
 <!-- PAYMENT STRIP -->
 <div class="payment-strip">
   <div class="payment-left">
-    <div class="payment-title">Formas de pago flexibles</div>
-    <div class="payment-sub">Facilitamos tu tratamiento. También ofrecemos crédito directo.</div>
+    <div class="payment-title" data-i18n="pay_title">Formas de pago flexibles</div>
+    <div class="payment-sub" data-i18n="pay_sub">Facilitamos tu tratamiento. También ofrecemos crédito directo.</div>
   </div>
   <div class="payment-methods">
     <span class="pay-badge">💳 Visa</span>
     <span class="pay-badge">💳 Mastercard</span>
-    <span class="pay-badge">💵 Efectivo</span>
-    <span class="pay-badge">🏦 Transferencia</span>
-    <span class="pay-badge">🏦 Depósito</span>
-    <span class="pay-badge">📄 Cheque</span>
-    <span class="pay-badge" style="background: var(--accent-light); color: var(--accent); border-color: var(--accent-light);">✓ Crédito directo</span>
+    <span class="pay-badge" data-i18n="pay_cash">💵 Efectivo</span>
+    <span class="pay-badge" data-i18n="pay_wire">🏦 Transferencia</span>
+    <span class="pay-badge" data-i18n="pay_dep">🏦 Depósito</span>
+    <span class="pay-badge" data-i18n="pay_check">📄 Cheque</span>
+    <span class="pay-badge" style="background: var(--accent-light); color: var(--accent); border-color: var(--accent-light);" data-i18n="pay_credit">✓ Crédito directo</span>
   </div>
 </div>
 
@@ -847,23 +858,23 @@
 <section class="contact-section" id="contacto">
   <div class="contact-grid">
     <div class="contact-left">
-      <div class="contact-label">Agenda tu cita</div>
-      <h2 class="contact-title">
+      <div class="contact-label" data-i18n="contact_label">Agenda tu cita</div>
+      <h2 class="contact-title" data-i18n="contact_title">
         ¿Listo para<br>sonreír de nuevo?
       </h2>
-      <p class="contact-desc">
+      <p class="contact-desc" data-i18n="contact_desc">
         Cuéntanos qué necesitas. Te atendemos con gusto, sin compromiso,
         y te asesoramos sobre el mejor tratamiento para ti.
       </p>
-      <a href="tel:6865582622" class="contact-btn">Llamar ahora: 686-558-2622</a>
+      <a href="tel:6865582622" class="contact-btn" data-i18n="contact_btn">Llamar ahora: 686-558-2622</a>
     </div>
     <div class="contact-info">
       <div class="info-block">
-        <div class="info-label">Dirección</div>
+        <div class="info-label" data-i18n="info_address">Dirección</div>
         <div class="info-value">Calzada Universidad 2059<br>Col. Conjunto Urbano Universitario<br>Mexicali, BC, C.P. 21180</div>
       </div>
       <div class="info-block">
-        <div class="info-label">Teléfonos</div>
+        <div class="info-label" data-i18n="info_phones">Teléfonos</div>
         <div class="info-value">
           <a href="tel:6865582622">686-558-2622</a><br>
           <a href="tel:6865567409">686-556-7409</a><br>
@@ -871,16 +882,16 @@
         </div>
       </div>
       <div class="info-block">
-        <div class="info-label">Correo</div>
+        <div class="info-label" data-i18n="info_email">Correo</div>
         <div class="info-value"><a href="mailto:happydental@hotmail.com">happydental@hotmail.com</a></div>
       </div>
       <div class="info-block">
-        <div class="info-label">Horario</div>
+        <div class="info-label" data-i18n="info_hours">Horario</div>
         <div class="info-value">
           <div class="hours-grid">
-            <span class="hours-day">Lun. – Vie.</span><span class="hours-time">09:00 – 20:00</span>
-            <span class="hours-day">Sábado</span><span class="hours-time">Cerrado</span>
-            <span class="hours-day">Domingo</span><span class="hours-time">09:00 – 13:00 (cita previa)</span>
+            <span class="hours-day" data-i18n="h_weekdays">Lun. – Vie.</span><span class="hours-time">09:00 – 20:00</span>
+            <span class="hours-day" data-i18n="h_sat">Sábado</span><span class="hours-time" data-i18n="h_closed">Cerrado</span>
+            <span class="hours-day" data-i18n="h_sun">Domingo</span><span class="hours-time" data-i18n="h_sun_time">09:00 – 13:00 (cita previa)</span>
           </div>
         </div>
       </div>
@@ -893,8 +904,99 @@
   <a href="#" class="footer-logo">
     <img src="https://irp.cdn-website.com/e91567c1/DESKTOP/png/956.png" alt="Grupo Happy Dental" style="height:36px; width:auto; display:block; opacity:0.55; filter:brightness(0) invert(1);">
   </a>
-  <span class="footer-copy">© 2025 Grupo Happy Dental. Mexicali, BC.</span>
+  <span class="footer-copy" data-i18n="footer_copy">© 2025 Grupo Happy Dental. Mexicali, BC.</span>
 </div>
+
+<script>
+  // ── i18n ──
+  const translations = {
+    es: {
+      nav_home: 'Inicio', nav_services: 'Servicios', nav_about: 'Nosotros', nav_cta: 'Agendar cita',
+      hero_badge: 'Mexicali, Baja California',
+      hero_title: 'Dentistas<br>especializados<br>en <em>sonrisas</em>',
+      hero_cta1: 'Programa una cita', hero_cta2: 'Ver servicios →',
+      hero_desc: 'Certificados por el Consejo Dental Mexicano. Materiales de excelente calidad, tecnología de vanguardia y créditos para que nunca dejes de sonreír.',
+      meta_exp: 'Años de experiencia', meta_cert: 'Certificación Dental', meta_lines: 'Líneas de atención',
+      about_label: 'Sobre nosotros', about_title: 'Creamos sonrisas<br>con propósito',
+      about_p1: 'Somos dentistas especializados con la misión de que vuelvas a sonreír con alegría y confianza. Utilizamos materiales de excelente calidad y equipos tecnológicos de vanguardia para cada tratamiento.',
+      about_p2: 'Contamos con gran experiencia en la colocación de puentes, coronas, frenos y resinas, así como en el tratamiento de encías inflamadas, extracciones y más. Ofrecemos créditos para que ningún paciente se quede sin su tratamiento.',
+      cert_title: 'Certificación Consejo Dental Mexicano',
+      cert_desc: 'Avalados por el organismo nacional más exigente de la odontología mexicana. Tu seguridad y salud son nuestra prioridad.',
+      about_quote: '"Vuelve a<br>sonreír con<br><em>confianza."</em>',
+      doctor_title: 'Director Clínico · Especialista en Ortodoncia',
+      cred_lic: 'Cédula Profesional', cred_spec: 'Cédula Especialidad', cred_uni: 'Universidad', cred_grad: 'Posgrado',
+      srv_label: 'Tratamientos', srv_title: 'Lo que hacemos<br>por ti',
+      srv_sub: 'Especialistas certificados para cada área de tu salud bucal.', srv_cta: 'Consultar precio',
+      s1_name: 'Ortodoncia y Brackets', s1_desc: 'Corrección de la posición dental con brackets metálicos, estéticos o transparentes. Transformamos tu mordida y tu sonrisa.',
+      s2_name: 'Coronas y Puentes', s2_desc: 'Restauraciones fijas de alta resistencia para recuperar la función y estética de piezas dañadas o perdidas.',
+      s3_name: 'Periodoncia', s3_desc: 'Diagnóstico y tratamiento de encías inflamadas, sangrado y enfermedad periodontal. Protegemos la base de tus dientes.',
+      s4_name: 'Blanqueamiento', s4_desc: 'Tratamientos para recuperar el blanco natural de tus dientes con resultados visibles desde la primera sesión.',
+      s5_name: 'Resinas y Amalgamas', s5_desc: 'Restauraciones estéticas con resina compuesta del color del diente. Reparamos caries y fracturas con precisión.',
+      s6_name: 'Extracciones y Endodoncia', s6_desc: 'Extracciones simples y complejas, matar nervio (tratamiento de conductos). Procedimientos seguros y sin dolor.',
+      proc_label: 'Cómo trabajamos', proc_title: 'Tu experiencia,<br>paso a paso',
+      p1_title: 'Primer contacto', p1_desc: 'Llámanos o escríbenos. Te orientamos sobre el tratamiento que necesitas y agendamos tu visita.',
+      p2_title: 'Diagnóstico', p2_desc: 'Evaluación completa con el especialista. Radiografías y plan de tratamiento personalizado.',
+      p3_title: 'Tratamiento', p3_desc: 'Procedimiento con materiales de primera calidad y equipos de vanguardia. Siempre con tu comodidad como prioridad.',
+      p4_title: 'Seguimiento', p4_desc: 'Te acompañamos en cada etapa del proceso. Revisiones y ajustes para garantizar los mejores resultados.',
+      pay_title: 'Formas de pago flexibles', pay_sub: 'Facilitamos tu tratamiento. También ofrecemos crédito directo.',
+      pay_cash: '💵 Efectivo', pay_wire: '🏦 Transferencia', pay_dep: '🏦 Depósito', pay_check: '📄 Cheque', pay_credit: '✓ Crédito directo',
+      contact_label: 'Agenda tu cita', contact_title: '¿Listo para<br>sonreír de nuevo?',
+      contact_desc: 'Cuéntanos qué necesitas. Te atendemos con gusto, sin compromiso, y te asesoramos sobre el mejor tratamiento para ti.',
+      contact_btn: 'Llamar ahora: 686-558-2622',
+      info_address: 'Dirección', info_phones: 'Teléfonos', info_email: 'Correo', info_hours: 'Horario',
+      h_weekdays: 'Lun. – Vie.', h_sat: 'Sábado', h_closed: 'Cerrado', h_sun: 'Domingo', h_sun_time: '09:00 – 13:00 (cita previa)',
+      footer_copy: '© 2025 Grupo Happy Dental. Mexicali, BC.'
+    },
+    en: {
+      nav_home: 'Home', nav_services: 'Services', nav_about: 'About', nav_cta: 'Book Appointment',
+      hero_badge: 'Mexicali, Baja California',
+      hero_title: 'Specialized<br>dentists for<br><em>your smile</em>',
+      hero_cta1: 'Book an Appointment', hero_cta2: 'View Services →',
+      hero_desc: 'Certified by the Mexican Dental Council. Premium quality materials, cutting-edge technology and financing options so you never miss your treatment.',
+      meta_exp: 'Years of experience', meta_cert: 'Dental Certification', meta_lines: 'Contact lines',
+      about_label: 'About Us', about_title: 'We create smiles<br>with purpose',
+      about_p1: 'We are specialized dentists with a mission to help you smile with joy and confidence. We use top-quality materials and state-of-the-art equipment for every treatment.',
+      about_p2: 'We have extensive experience in placing bridges, crowns, braces and composite resins, as well as treating inflamed gums, extractions and more. We offer financing so no patient goes without their treatment.',
+      cert_title: 'Mexican Dental Council Certification',
+      cert_desc: "Endorsed by Mexico's most rigorous national dental organization. Your safety and health are our priority.",
+      about_quote: '"Smile again<br>with<br><em>confidence."</em>',
+      doctor_title: 'Clinical Director · Orthodontics Specialist',
+      cred_lic: 'Professional License', cred_spec: 'Specialty License', cred_uni: 'University', cred_grad: 'Postgraduate',
+      srv_label: 'Treatments', srv_title: 'What we do<br>for you',
+      srv_sub: 'Certified specialists for every area of your oral health.', srv_cta: 'Ask for pricing',
+      s1_name: 'Orthodontics & Braces', s1_desc: 'Dental alignment correction with metal, aesthetic or clear braces. We transform your bite and your smile.',
+      s2_name: 'Crowns & Bridges', s2_desc: 'High-strength fixed restorations to restore the function and aesthetics of damaged or missing teeth.',
+      s3_name: 'Periodontics', s3_desc: 'Diagnosis and treatment of inflamed gums, bleeding and periodontal disease. We protect the foundation of your teeth.',
+      s4_name: 'Teeth Whitening', s4_desc: 'Treatments to restore the natural white of your teeth with visible results from the very first session.',
+      s5_name: 'Composites & Fillings', s5_desc: 'Aesthetic restorations with tooth-colored composite resin. We repair cavities and fractures with precision.',
+      s6_name: 'Extractions & Endodontics', s6_desc: 'Simple and complex extractions, root canal treatment. Safe and pain-free procedures.',
+      proc_label: 'How we work', proc_title: 'Your experience,<br>step by step',
+      p1_title: 'First Contact', p1_desc: "Call or message us. We'll guide you on the treatment you need and schedule your visit.",
+      p2_title: 'Diagnosis', p2_desc: 'Full evaluation with the specialist. X-rays and a personalized treatment plan.',
+      p3_title: 'Treatment', p3_desc: 'Procedure with premium materials and cutting-edge equipment. Your comfort is always our priority.',
+      p4_title: 'Follow-up', p4_desc: 'We accompany you every step of the way. Reviews and adjustments to guarantee the best results.',
+      pay_title: 'Flexible payment options', pay_sub: 'We make your treatment easy. We also offer direct financing.',
+      pay_cash: '💵 Cash', pay_wire: '🏦 Wire Transfer', pay_dep: '🏦 Bank Deposit', pay_check: '📄 Check', pay_credit: '✓ Direct Financing',
+      contact_label: 'Book your visit', contact_title: 'Ready to<br>smile again?',
+      contact_desc: "Tell us what you need. We'll help you with no obligation and advise you on the best treatment.",
+      contact_btn: 'Call now: 686-558-2622',
+      info_address: 'Address', info_phones: 'Phone', info_email: 'Email', info_hours: 'Hours',
+      h_weekdays: 'Mon. – Fri.', h_sat: 'Saturday', h_closed: 'Closed', h_sun: 'Sunday', h_sun_time: '09:00 – 13:00 (by appointment)',
+      footer_copy: '© 2025 Grupo Happy Dental. Mexicali, BC.'
+    }
+  };
+
+  function setLang(lang) {
+    const t = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+  }
+</script>
 
 <script>
   // Intersection Observer for reveal animations
